@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <style>
+            *{
+                margin: 0%;
+                box-sizing: border-box;
+            }
+            body{
+                background: #111111;
+            color: white;
+            font-family: "DM Sans", sans-serif;
+            min-height: 100vh;
+            }
+            .side{
+                display: flex;
+                align-items: center;
+            }
+            
+            .headpara{
+                color: #777777;
+                font-size: 13px;
+                margin-top: 1px;
+            }
+            #container{
+                 width: 100%;
+                margin: auto;
+                padding: 30px;
+            }
+            .head_title{
+                font-size: 25px;
+                font-weight: 700;
+            }
+            .fa-keyboard{
+                font-size: 20px;
+            }
+            .head{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            header{
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    margin-bottom: 55px;
+            }
+            .trophy{
+                    width: 39px;
+                    font-size: 28px;
+                    height: 44px;
+            }
+            .mark{
+                width: 150px;
+                display: flex;
+                color: #777777;
+            }
+            #Highscore{
+                margin-left: 5px;
+                color: white;
+            }
+
+            .stats {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            height: 37px;
+            border-bottom: 1px solid #333333;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+        }
+
+        .stat-name {
+            color: #858585;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: white;
+        }
+
+        .divider {
+            height: 35px;
+            width: 1px;
+            background: #333333;
+        }
+
+        .controls {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .control-title {
+            color: #777777;
+            margin-right: 5px;
+            font-size: 15px;
+        }
+
+        button {
+            background: transparent;
+            color: #dddddd;
+            border: 1px solid #555555;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        #result{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 636px;
+            position: relative;
+            background-color: #0b0b0beb;
+            width: 103%;
+            z-index: 99;
+        }
+        .result-box{
+                background-color: #333333;
+                padding: 27px;
+                border-radius: 8px;
+        }
+        button:hover {
+            border-color: #188cff;
+            color: white;
+        }
+
+        button.active {
+            border-color: #168cff;
+            color: #168cff;
+        }
+        .typing-area {
+            position: relative;
+            margin-top: 32px;
+           height: 520px;
+        }
+
+        .text-container {
+               font-size: 24px;
+                line-height: 1.65;
+                letter-spacing: 1px;
+                color: #777777;
+                padding: 0 5px;
+                margin-bottom: 50px;
+        }
+        .character {
+            color: #686868;
+        }
+
+        .character.correct {
+            color: #267c1a;
+        }
+
+        .character.wrong {
+            color: #ff4d4d;
+            text-decoration: underline;
+        }
+        .overlay{
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgb(17 17 17 / 93%);
+            z-index: 5;
+            height: 638px;
+            width: 100%;
+        }
+        .typing-area{
+                   position: absolute;
+                    margin-top: 32px;
+                    width: 97%;
+                    min-height: 520px;
+        }
+        #finalAccuracy,#finalWpm{
+                font-size: 20px;
+                color: #1b7eff;
+        }
+        .start-btn{
+                background: #1685f5;
+                color: white;
+                border: none;
+                padding: 15px 25px;
+                border-radius: 11px;
+                font-size: 20px;
+                font-weight: 700;
+                box-shadow: 0 5px 20px rgba(0, 100, 255, 0.25);
+        }
+        .restart-btn{
+                background-color: #3958f0;
+                margin: 13px 46px;
+        }
+        .result-stats{
+                display: flex;
+                justify-content: space-around;
+                text-align: center;
+                margin-top: 17px;
+                margin-bottom: 13px;
+        }
+        #typingInput{
+                    position: relative;
+                    height: 130px;
+                    opacity: 0.1;
+                    width: 100%;
+                    /* margin-top: -72px; */
+                    color: #ff4d4d;
+        }
+        .display{
+            display: none !important;
+        }
+        .restart1{
+            text-align: center;
+        }
+        .restart-btn1{
+                padding: 10px 30px;
+                font-size: 19px;
+        }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <header>
+                <div class="head">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <div class="text">
+                        <h1 class="head_title">Typing Speed Test<br><p class="headpara">Type as fast as you can in 60 seconds</p></h1>
+                        
+                    </div>
+                </div>
+                <div class="side">
+                    <p class="trophy">🏆</p>
+                    <div class="mark">
+                        <p>Personal best :</p>
+                        <span id="Highscore">0</span>
+                    </div>
+                    <p style="color: #777777;">WPM</p>
+                </div>
+            </header>
+            <div class="stats">
+
+                    <div class="stat">
+                        <span class="stat-name">
+                            WPM:
+                        </span>
+                        <span class="stat-value" id="wpm">
+                            0
+                        </span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="stat">
+                        <span class="stat-name">
+                            Accuracy:
+                        </span>
+                        <span class="stat-value" id="accuracy">
+                            100%
+                        </span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="stat">
+                        <span class="stat-name">
+                            Time:
+                        </span>
+                        <span class="stat-value" id="time">
+                            60
+                        </span>
+                    </div>
+                    <div class="controls">
+                        <span class="control-title">
+                            Difficulty:
+                        </span>
+                        <button class="difficulty active" value="easy">
+                            Easy
+                        </button>
+                        <button class="difficulty" value="medium">
+                            Medium
+                        </button>
+                        <button class="difficulty" value="hard">
+                            Hard
+                        </button>
+                        <div class="divider"></div>
+                        <span class="control-title">
+                            Mode:
+                        </span>
+                        <button id="timedMode" class="active">
+                            Timed (60s)
+                        </button>
+                        <button id="passageMode">
+                            Passage
+                        </button>
+                    </div>
+
+            </div>
+            <div class="typing-area">
+                    <div id="textContainer" class="text-container"></div>
+                    <div class="restart1">
+                        <button class="restart-btn1 button">restart</button>
+                    </div>
+                    <!-- <input type="text" id="typingInput" autocomplete="off" > -->
+            </div>
+            <div class="overlay" id="overlay">
+                        <button class="start-btn" id="startBtn">
+                            Start Typing Test
+                        </button>
+                        <div class="start-hint">
+                            Or click the text and start typing
+                        </div>
+            </div>
+            <div class="result display" id="result">
+
+                    <div class="result-box">
+                        <h2>Test Complete 🎉</h2>
+                        <div class="result-stats">
+                            <div class="result-item">
+                                <p id="finalWpm">
+                                    18
+                                </p>
+                                <span>
+                                    WPM
+                                </span>
+                            </div>
+                            <div class="result-item">
+                                <p id="finalAccuracy">
+                                    100%
+                                </p>
+                                <span>
+                                    Accuracy
+                                </span>
+                            </div>
+                        </div>
+                        <button class="restart-btn" id="restartBtn">
+                            Try Again
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    <script src="type.js"></script>
+    </body>
+</html>
